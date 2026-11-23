@@ -14,6 +14,8 @@ Alles echte Vektoren: Die SVG ist immer der Master, die PNGs werden daraus erzeu
     vorlagen/      15 Formate für Social Media, Video und Veranstaltungen
     karte/         Lagebild und Livekarte
     schrift/       Uniform (Regular, Medium, Bold, Black)
+    ui/hub/        Oberfläche des Hubs: Spezifikation, Tokens (Dunkel, Blau, Hell),
+                   Referenzen ("Leitstelle statt Spielhalle", Nov. 2026)
     archiv/v1/     der frühere Stand (Logos, Lettering, Splash-Screen, Animation,
                    Quelldateien des Designers, Styleguide)
 
@@ -27,7 +29,24 @@ Alles echte Vektoren: Die SVG ist immer der Master, die PNGs werden daraus erzeu
 | Signal   | `#2b6eff` | Hinweise und Links                 |
 
 Einsatzstatus (kritisch, Warnung, bereit, aktiv) sind bewusst von den Markenfarben
-getrennt. Alle Werte als Token stehen im Brandbook, Abschnitt 13.
+getrennt. Alle Werte als Token stehen im Brandbook, Abschnitt "Die Marke als Token".
+
+### Oberfläche des Hubs
+
+Der Hub hat seit November 2026 eigene Oberflächenfarben und Schriften. Die
+Markenfarben oben gelten dort nicht, sie bleiben für Logo, Vorlagen und Video.
+
+| Name          | Wert      | Verwendung                                        |
+| ------------- | --------- | ------------------------------------------------- |
+| Night         | `#0a111d` | Grundfläche und Navigation                        |
+| Panel         | `#0e1727` | Karten                                            |
+| Line          | `#1c2638` | Linien                                            |
+| Rescue Yellow | `#f2b705` | einziger Akzent (Primärknopf, Zähler, aktiv)      |
+| Status OK     | `#3dd68c` | nur Status                                        |
+| Alarm         | `#e5484d` | nur Alarm                                         |
+
+Schrift: Inter für die Oberfläche, JetBrains Mono für Zahlen und Kennungen.
+Details, die Schemata Blau und Hell und alle Tokens: `ui/hub/`.
 
 ## Größen
 

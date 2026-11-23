@@ -1,0 +1,49 @@
+/* VAR Hub – Design Tokens (Redesign Nov 2026)
+   Als globale CSS-Variablen einbinden oder in tailwind.config übernehmen. */
+:root {
+  /* Flächen */
+  --var-bg: #0A111D;          /* Seitenhintergrund, Topbar, Sidebar */
+  --var-panel: #0E1727;       /* Karten, Panels */
+  --var-panel-hover: #111C2F;
+  --var-active: #142036;      /* aktiver / Hover-Navigationspunkt */
+  --var-raised: #1A2740;      /* Icon-Kacheln, Avatar */
+
+  /* Linien */
+  --var-line: #1C2638;        /* Standard-Rahmen, Trenner */
+  --var-line-strong: #243149; /* Sekundär-Buttons, gestrichelte Rahmen */
+  --var-line-admin: #2A3850;  /* Admin-Box */
+
+  /* Text */
+  --var-text-strong: #F1F4F9;
+  --var-text: #E8EDF5;
+  --var-text-2: #C9D3E3;
+  --var-text-muted: #AEB9CB;
+  --var-text-subtle: #8A97AD; /* kleinste erlaubte Kontraststufe auf --var-bg/--var-panel */
+
+  /* Akzent – einziger Signalfarbton, nur für Aktionen und Aufmerksamkeit */
+  --var-accent: #F2B705;      /* Rescue Yellow */
+  --var-on-accent: #0A111D;
+
+  /* Status – nur für Status, nie dekorativ */
+  --var-ok: #3DD68C;
+  --var-ok-text: #4EE29A;
+  --var-ok-bg: #13281F;
+  --var-alarm: #E5484D;
+  --var-alarm-text: #FF8A8E;
+  --var-alarm-bg: #2A1416;
+
+  /* Abzeichen */
+  --var-gold: #C9A24A;
+  --var-gold-text: #E7C873;
+  --var-gold-bg: #2A2418;
+
+  /* Typografie */
+  --var-font-ui: "Inter", system-ui, sans-serif;
+  --var-font-mono: "JetBrains Mono", ui-monospace, monospace; /* Zahlen, Kennungen, UTC, Versionen */
+
+  /* Radien */
+  --var-radius-sm: 6px;   /* Badges */
+  --var-radius-md: 8px;   /* Buttons, Nav-Items */
+  --var-radius-lg: 12px;  /* Karten */
+  --var-radius-xl: 14px;  /* Hero-Banner */
+}

@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>VAR Hub – Dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A111D}
+a{color:#C9D3E3;text-decoration:none}a:hover{color:#FFFFFF}
+.nav-item{display:flex;align-items:center;gap:12px;min-height:40px;padding:0 12px;border-radius:8px;color:#AEB9CB;font-size:14px;font-weight:500}
+.nav-item:hover{background:#121C2E;color:#FFFFFF}
+.icon-btn{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;border:1px solid #1C2638;background:transparent;color:#AEB9CB;cursor:pointer}
+.icon-btn:hover{background:#121C2E;color:#FFFFFF}
+.row-link{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:10px;border:1px solid #1C2638;background:#0E1727}
+.row-link:hover{border-color:#2A3850;background:#111C2F}
+.btn-ghost:hover{background:#121C2E;color:#FFFFFF}
+.ops-link{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:7px;color:#C9D3E3;font-size:13px;font-weight:500}
+.ops-link svg{color:#8A97AD}
+.adm-group{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;padding:0 8px;border:none;border-radius:7px;background:transparent;color:#C9D3E3;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+.adm-group:hover{background:#142036;color:#FFFFFF}
+.adm-item{display:flex;align-items:center;gap:8px;min-height:32px;padding:0 8px;border-radius:6px;color:#AEB9CB;font-size:13px}
+.adm-item:hover{background:#142036;color:#FFFFFF}
+.ops-link:hover{background:#1A2740;color:#FFFFFF}
+.ops-link:hover svg{color:#F2B705}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #0A111D; color: #E8EDF5; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+
+  <!-- Topbar -->
+  <header style="display: flex; align-items: center; flex-wrap: wrap; gap: 16px 24px; padding: 12px 28px; border-bottom: 1px solid #1C2638; background: #0A111D">
+    <a href="#" style="display: flex; align-items: center; gap: 12px">
+      <div style="width: 38px; height: 38px; border-radius: 9px; background: {{accent}}; color: #0A111D; display: grid; place-items: center; font-weight: 800; font-size: 13px; letter-spacing: 0.02em">VAR</div>
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-weight: 600; font-size: 15px; color: #F1F4F9">Virtual Air Rescue</span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #8A97AD">HUB</span>
+      </div>
+    </a>
+
+    <nav aria-label="OPS öffnen" style="display: flex; align-items: center; gap: 4px; padding: 3px 3px 3px 12px; border-radius: 10px; background: #0E1727; border: 1px solid #1C2638; margin-left: 12px">
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; color: #8A97AD; margin-right: 6px">OPS</span>
+      <a href="#" class="ops-link">Leitstelle<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      <a href="#" class="ops-link">Pilot<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      <a href="#" class="ops-link">Jet<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </nav>
+
+    <div style="flex: 1 1 0"></div>
+
+    <div style="display: flex; align-items: center; gap: 8px; padding: 0 12px; height: 40px; border-radius: 8px; border: 1px solid #1C2638; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #C9D3E3">
+      <span style="width: 7px; height: 7px; border-radius: 50%; background: #3DD68C"></span>
+      <span>{{utc}}</span><span style="color: #8A97AD">UTC</span>
+    </div>
+    <button type="button" class="icon-btn" aria-label="Kalender">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+    </button>
+    <button type="button" class="icon-btn" aria-label="Live-Radar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6.5-6.5"/></svg>
+    </button>
+    <div style="display: flex; align-items: center; gap: 10px; padding: 4px 6px 4px 4px; border-radius: 10px; border: 1px solid #1C2638">
+      <div style="width: 32px; height: 32px; border-radius: 7px; background: #1A2740; color: #E8EDF5; display: grid; place-items: center; font-size: 12px; font-weight: 600">JA</div>
+      <div style="display: flex; flex-direction: column; line-height: 1.2">
+        <span style="font-size: 13px; font-weight: 600">Johannes</span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8A97AD">VAR0000</span>
+      </div>
+      <button type="button" class="icon-btn" aria-label="Abmelden" style="width: 32px; height: 32px; border: none">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div style="display: flex; flex-wrap: wrap; flex: 1 1 auto; align-items: stretch">
+
+    <!-- Sidebar -->
+    <aside style="flex: 1 1 248px; max-width: 280px; min-width: 232px; padding: 20px 14px; border-right: 1px solid #1C2638; background: #0A111D; display: flex; flex-direction: column; gap: 22px; box-sizing: border-box">
+      <nav aria-label="Hauptnavigation" style="display: flex; flex-direction: column; gap: 22px">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <span style="padding: 0 12px 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8A97AD">Übersicht</span>
+          <a href="#" class="nav-item" aria-current="page" style="background: #142036; color: #FFFFFF">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Dashboard</a>
+          <a href="#" class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h6M8 13h6"/></svg>Flugbuch</a>
+          <a href="#" class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Statistiken</a>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <span style="padding: 0 12px 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8A97AD">Ausbildung</span>
+          <a href="#" class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Kurse &amp; Fortbildungen</a>
+          <a href="#" class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>Szenarien einreichen</a>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <span style="padding: 0 12px 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8A97AD">Community</span>
+          <a href="#" class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 5a3 3 0 0 1 0 6M21 20c0-2.5-1.5-4-4-4.6"/></svg>Community-Events</a>
+          <a href="#" class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20z"/><path d="M12 10v5M12 18v.01"/></svg>NOTAMs</a>
+          <a href="#" class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Downloads &amp; Links</a>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <span style="padding: 0 12px 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8A97AD">Hilfe</span>
+          <a href="#" class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h7M9 17h5"/></svg>Dokumentation</a>
+          <a href="#" class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/></svg><span style="flex: 1 1 auto">Tickets</span><span style="min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 6px; background: {{accent}}; color: #0A111D; font-size: 11px; font-weight: 700; display: grid; place-items: center; font-family: 'JetBrains Mono', monospace">1</span></a>
+          <a href="#" class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg>Feedback</a>
+          <a href="#" class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Einstellungen</a>
+        </div>
+
+      </nav>
+
+      <!-- Admin area: visually separated, restricted-zone marking -->
+      <nav aria-label="Verwaltung" style="border-radius: 10px; border: 1px solid #2A3850; background: #0E1727; overflow: hidden">
+        <div style="height: 4px; background: repeating-linear-gradient(135deg, {{accent}} 0 8px, #0A111D 8px 16px)"></div>
+        <div style="display: flex; align-items: center; gap: 10px; padding: 12px 12px 8px 14px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>
+          <span style="flex: 1 1 auto; font-size: 13px; font-weight: 600; color: #F1F4F9">Verwaltung</span>
+          <span style="padding: 2px 6px; border-radius: 4px; border: 1px solid #3A4A66; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.12em; color: #AEB9CB">ADMIN</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 1px; padding: 0 6px 8px">
+          <sc-for list="{{adminGroups}}" as="g" hint-placeholder-count="4">
+            <button type="button" class="adm-group" onClick="{{g.toggle}}" aria-expanded="{{g.open}}">
+              <span style="flex: 1 1 auto; text-align: left">{{g.label}}</span>
+              <sc-if value="{{g.hasCount}}" hint-placeholder-val="{{ false }}">
+                <span style="min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 6px; border: 1px solid {{accent}}; color: {{accent}}; font-size: 11px; font-weight: 700; display: grid; place-items: center; font-family: 'JetBrains Mono', monospace">{{g.count}}</span>
+              </sc-if>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A97AD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{g.chevron}}"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <sc-if value="{{g.open}}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; flex-direction: column; margin: 2px 0 8px 14px; padding-left: 10px; border-left: 1px solid #243149">
+                <sc-for list="{{g.items}}" as="it" hint-placeholder-count="4">
+                  <a href="#" class="adm-item">
+                    <span style="flex: 1 1 auto">{{it.label}}</span>
+                    <sc-if value="{{it.hasCount}}" hint-placeholder-val="{{ false }}">
+                      <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; color: {{accent}}">{{it.count}}</span>
+                    </sc-if>
+                  </a>
+                </sc-for>
+              </div>
+            </sc-if>
+          </sc-for>
+        </div>
+      </nav>
+
+      <div style="flex: 1 1 auto"></div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 10px; border: 1px solid #1C2638; background: #0E1727">
+        <span style="font-size: 13px; font-weight: 600">VAR unterstützen</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #AEB9CB">Server, Domain und Infrastruktur werden über Spenden finanziert.</span>
+        <a href="https://ko-fi.com/virtualairrescue" style="font-size: 12px; font-weight: 600; color: {{accent}}">Zu Ko-fi →</a>
+      </div>
+      <a href="#" class="nav-item" style="font-size: 13px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span style="flex: 1 1 auto">Changelog</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8A97AD">v2.7.0</span></a>
+    </aside>
+
+    <!-- Main -->
+    <main style="flex: 999 1 560px; min-width: 0; padding: 32px 40px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px; max-width: 1240px">
+
+      <!-- Hero banner with rotating community screenshots -->
+      <section aria-label="Community-Screenshots" style="position: relative; min-height: 240px; border-radius: 14px; overflow: hidden; border: 1px solid #1C2638; background: #0E1727; display: flex">
+        <sc-for list="{{slides}}" as="s" hint-placeholder-count="1">
+          <div style="{{s.style}}">
+            <span style="position: absolute; top: 20px; right: 24px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A97AD">{{s.label}}</span>
+          </div>
+        </sc-for>
+        <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,17,29,0.92) 0%, rgba(10,17,29,0.6) 55%, rgba(10,17,29,0.15) 100%)"></div>
+        <div style="position: relative; flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; padding: 28px 32px">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #C9D3E3">DASHBOARD · PILOT</span>
+            <h1 style="margin: 0; font-size: 32px; font-weight: 600; letter-spacing: -0.01em; color: #FFFFFF">Hallo, Johannes</h1>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px">
+            <div style="display: flex; gap: 10px; flex-wrap: wrap">
+          <a href="#" class="btn-ghost" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #3A4A66; background: rgba(10,17,29,0.55); color: #E8EDF5; font-size: 14px; font-weight: 500">Alle Statistiken</a>
+          <a href="#" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 8px; background: {{accent}}; color: #0A111D; font-size: 14px; font-weight: 600">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Einsatz buchen</a>
+            </div>
+            <div style="display: flex; align-items: center; gap: 14px; padding: 8px 8px 8px 14px; border-radius: 10px; background: rgba(10,17,29,0.7); border: 1px solid #243149">
+              <span style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #C9D3E3">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+                <span>{{current.credit}}</span>
+              </span>
+              <div style="display: flex; align-items: center; gap: 2px">
+                <sc-for list="{{slides}}" as="s" hint-placeholder-count="4">
+                  <button type="button" onClick="{{s.pick}}" aria-label="{{s.aria}}" style="width: 28px; height: 28px; border: none; background: transparent; padding: 0; display: grid; place-items: center; cursor: pointer"><span style="{{s.dot}}"></span></button>
+                </sc-for>
+              </div>
+              <button type="button" onClick="{{togglePause}}" aria-label="{{pauseLabel}}" class="icon-btn" style="width: 32px; height: 32px; border: none">
+                <sc-if value="{{paused}}" hint-placeholder-val="{{ false }}">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
+                </sc-if>
+                <sc-if value="{{playing}}" hint-placeholder-val="{{ true }}">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                </sc-if>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KPI strip -->
+      <section aria-label="Kennzahlen" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border: 1px solid #1C2638; border-radius: 12px; background: #0E1727; overflow: hidden">
+        <div style="display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; border-right: 1px solid #1C2638">
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #AEB9CB">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>Einsätze geflogen</div>
+          <div style="display: flex; align-items: baseline; gap: 12px">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 40px; font-weight: 500; line-height: 1; color: #F1F4F9; font-variant-numeric: tabular-nums">16</span>
+            <span style="padding: 3px 8px; border-radius: 6px; background: #13281F; color: #4EE29A; font-size: 12px; font-weight: 600">Top 9 %</span>
+          </div>
+          <span style="font-size: 12px; color: #8A97AD">aller aktiven Piloten</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; border-right: 1px solid #1C2638">
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #AEB9CB">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Pilot-Login-Zeit</div>
+          <div style="display: flex; align-items: baseline; gap: 6px; font-family: 'JetBrains Mono', monospace; color: #F1F4F9; font-variant-numeric: tabular-nums">
+            <span style="font-size: 40px; font-weight: 500; line-height: 1">32</span><span style="font-size: 16px; color: #8A97AD">h</span>
+            <span style="font-size: 40px; font-weight: 500; line-height: 1; margin-left: 6px">58</span><span style="font-size: 16px; color: #8A97AD">min</span>
+          </div>
+          <span style="font-size: 12px; color: #8A97AD">gesamt im Pilot-Client</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 14px; padding: 22px 24px">
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #AEB9CB">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Rettungsmittel der Wahl</div>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 34px; font-weight: 600; line-height: 1.1; letter-spacing: 0.04em; color: {{accent}}">GAFMED</span>
+          <span style="font-size: 12px; color: #8A97AD"><span style="color: #E8EDF5; font-weight: 600">196</span> Stationen noch nicht angeflogen</span>
+        </div>
+      </section>
+
+      <!-- Two columns -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px">
+        <section style="display: flex; flex-direction: column; gap: 18px; padding: 22px 24px; border: 1px solid #1C2638; border-radius: 12px; background: #0E1727">
+          <div style="display: flex; align-items: center; justify-content: space-between">
+            <h2 style="margin: 0; font-size: 16px; font-weight: 600">Zukünftige Buchungen</h2>
+            <a href="#" style="font-size: 13px; color: #AEB9CB">Buchungssystem →</a>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 22px; border-radius: 10px; border: 1px dashed #2A3850">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A97AD" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+            <span style="font-size: 14px; font-weight: 500">Keine Buchungen geplant</span>
+            <span style="font-size: 13px; line-height: 1.55; color: #AEB9CB; max-width: 420px">Reserviere im Buchungssystem einen Einsatz oder einen Platz bei einem Community-Event.</span>
+            <a href="#" class="btn-ghost" style="display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #243149; color: #E8EDF5; font-size: 13px; font-weight: 500">Jetzt buchen</a>
+          </div>
+        </section>
+
+        <section style="display: flex; flex-direction: column; gap: 18px; padding: 22px 24px; border: 1px solid #1C2638; border-radius: 12px; background: #0E1727">
+          <div style="display: flex; align-items: center; justify-content: space-between">
+            <h2 style="margin: 0; font-size: 16px; font-weight: 600">Offene Punkte</h2>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A97AD">2 OFFEN</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <a href="#" class="row-link">
+              <span style="width: 36px; height: 36px; border-radius: 8px; background: #1A2740; display: grid; place-items: center; color: {{accent}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/></svg></span>
+              <span style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto"><span style="font-size: 14px; font-weight: 500; color: #E8EDF5">1 Ticket wartet auf Antwort</span><span style="font-size: 12px; color: #8A97AD">Support · Tickets</span></span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A97AD" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#" class="row-link">
+              <span style="width: 36px; height: 36px; border-radius: 8px; background: #1A2740; display: grid; place-items: center; color: {{accent}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg></span>
+              <span style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto"><span style="font-size: 14px; font-weight: 500; color: #E8EDF5">1 Vorgang zur Prüfung</span><span style="font-size: 12px; color: #8A97AD">Verwaltung · Community</span></span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A97AD" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#" class="row-link">
+              <span style="width: 36px; height: 36px; border-radius: 8px; background: #1A2740; display: grid; place-items: center; color: #AEB9CB"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20z"/><path d="M12 10v5M12 18v.01"/></svg></span>
+              <span style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto"><span style="font-size: 14px; font-weight: 500; color: #E8EDF5">Aktuelle NOTAMs lesen</span><span style="font-size: 12px; color: #8A97AD">Community · NOTAMs</span></span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A97AD" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <!-- Badges -->
+      <section style="display: flex; flex-direction: column; gap: 18px; padding: 22px 24px; border: 1px solid #1C2638; border-radius: 12px; background: #0E1727">
+        <div style="display: flex; align-items: center; justify-content: space-between">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 600">Verdiente Abzeichen <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #8A97AD; margin-left: 6px">4</span></h2>
+          <a href="#" style="font-size: 13px; color: #AEB9CB">Alle Abzeichen →</a>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 18px 12px; border-radius: 10px; background: #0A111D; border: 1px solid #1C2638">
+            <div style="height: 56px; display: grid; place-items: center"><div style="width: 88px; height: 26px; border-radius: 3px; background: repeating-linear-gradient(90deg, #1E2C48 0 14px, #C9A24A 14px 18px, #1E2C48 18px 32px); border: 1px solid #C9A24A"></div></div>
+            <span style="font-size: 12px; color: #AEB9CB; text-align: center">[Abzeichen-Name]</span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 18px 12px; border-radius: 10px; background: #0A111D; border: 1px solid #1C2638">
+            <div style="width: 56px; height: 56px; border-radius: 50%; background: #2A2418; border: 2px solid #C9A24A; display: grid; place-items: center; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 17px; color: #E7C873">100</div>
+            <span style="font-size: 12px; color: #AEB9CB; text-align: center">[100 …]</span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 18px 12px; border-radius: 10px; background: #0A111D; border: 1px solid #1C2638">
+            <div style="width: 56px; height: 56px; border-radius: 50%; background: #2A2418; border: 2px solid #C9A24A; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; color: #E7C873; line-height: 1"><span style="font-size: 8px; letter-spacing: 0.1em">VER.</span><span style="font-size: 18px; font-weight: 600">1</span><span style="font-size: 8px; letter-spacing: 0.1em">USER</span></div>
+            <span style="font-size: 12px; color: #AEB9CB; text-align: center">Version-1-User</span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 18px 12px; border-radius: 10px; background: #0A111D; border: 1px solid #1C2638">
+            <div style="height: 56px; display: grid; place-items: center"><div style="width: 88px; height: 26px; border-radius: 3px; background: repeating-linear-gradient(90deg, #C9A24A 0 6px, #1E2C48 6px 40px, #C9A24A 40px 48px); border: 1px solid #C9A24A"></div></div>
+            <span style="font-size: 12px; color: #AEB9CB; text-align: center">[Abzeichen-Name]</span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 18px 12px; border-radius: 10px; border: 1px dashed #243149">
+            <div style="width: 56px; height: 56px; border-radius: 50%; border: 1px dashed #3A4A66; display: grid; place-items: center; color: #8A97AD"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+            <span style="font-size: 12px; color: #8A97AD; text-align: center">Nächstes: [Name]</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; justify-content: space-between; padding: 16px 28px; border-top: 1px solid #1C2638; font-size: 12px; color: #8A97AD">
+    <div style="display: flex; gap: 20px; flex-wrap: wrap">
+      <a href="#" style="color: #AEB9CB">Impressum</a>
+      <a href="#" style="color: #AEB9CB">Datenschutz</a>
+      <span style="font-family: 'JetBrains Mono', monospace">v2.7.0</span>
+    </div>
+    <span>© 2026 Virtual Air Rescue</span>
+    <div style="display: flex; gap: 20px; flex-wrap: wrap">
+      <a href="#" style="color: #AEB9CB">Discord</a>
+      <a href="#" style="color: #AEB9CB">YouTube</a>
+      <a href="#" style="color: #AEB9CB">Instagram</a>
+      <a href="#" style="color: #AEB9CB">Docs</a>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#F2B705","options":["#F2B705","#F28C28","#E5484D","#4C8DFF"]},"interval":{"editor":"int","default":8,"min":3,"max":60,"unit":"s"},"$preview":{"width":1440,"height":1460}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { now: new Date(), idx: 0, paused: false, openAdmin: { community: true } };
+    this.admin = [
+      { id: 'community', label: 'Community', items: [
+        { label: 'Benutzer' }, { label: 'Tickets', count: 2 }, { label: 'Reports & Feedback', count: 1 },
+        { label: 'Audit-Log' }, { label: 'Account-Log' } ] },
+      { id: 'ausbildung', label: 'Ausbildung', items: [ { label: 'Kurse & Events' }, { label: 'Badges' } ] },
+      { id: 'einsatzdaten', label: 'Einsatzdaten', items: [
+        { label: 'Stationen' }, { label: 'Kliniken' }, { label: 'Heliports' },
+        { label: 'Flughäfen' }, { label: 'Stichworte' }, { label: 'Szenarien' } ] },
+      { id: 'plattform', label: 'Plattform', items: [
+        { label: 'Statistik' }, { label: 'Config' }, { label: 'NOTAMs' }, { label: 'Changelog' } ] }
+    ];
+    // Placeholder slides: in the Hub these come from approved community submissions
+    this.slides = [
+      { label: '[Community-Screenshot 1]', credit: '[Pilot] · [Station]', bg: '#1B2A3F' },
+      { label: '[Community-Screenshot 2]', credit: '[Pilot] · [Station]', bg: '#2A2418' },
+      { label: '[Community-Screenshot 3]', credit: '[Pilot] · [Station]', bg: '#16302A' },
+      { label: '[Community-Screenshot 4]', credit: '[Pilot] · [Station]', bg: '#2E1C22' }
+    ];
+  }
+  componentDidMount() {
+    this._t = setInterval(() => this.setState({ now: new Date() }), 1000);
+    const sec = Math.max(3, this.props.interval ?? 8);
+    this._r = setInterval(() => {
+      if (!this.state.paused) this.setState((s) => ({ idx: (s.idx + 1) % this.slides.length }));
+    }, sec * 1000);
+  }
+  componentWillUnmount() {
+    clearInterval(this._t);
+    clearInterval(this._r);
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#F2B705';
+    const pad = (n) => String(n).padStart(2, '0');
+    const d = this.state.now;
+    const utc = pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()) + ':' + pad(d.getUTCSeconds());
+    const idx = this.state.idx;
+    const slides = this.slides.map((s, i) => ({
+      ...s,
+      aria: 'Bild ' + (i + 1) + ' anzeigen',
+      pick: () => this.setState({ idx: i }),
+      style: 'position: absolute; inset: 0; background: ' + s.bg + '; background-size: cover; background-position: center; transition: opacity 900ms ease; opacity: ' + (i === idx ? 1 : 0) + ';',
+      dot: 'display: block; height: 6px; border-radius: 3px; transition: width 300ms ease; ' + (i === idx ? 'width: 20px; background: ' + accent + ';' : 'width: 6px; background: #8A97AD;')
+    }));
+    const paused = this.state.paused;
+    const openAdmin = this.state.openAdmin;
+    const adminGroups = this.admin.map((g) => {
+      const open = !!openAdmin[g.id];
+      // Group badge shows only items needing action (Reports), not total ticket load
+      const count = g.items.reduce((n, it) => n + (it.label === 'Reports & Feedback' ? (it.count || 0) : 0), 0);
+      return {
+        label: g.label,
+        open,
+        count,
+        hasCount: count > 0,
+        chevron: 'transition: transform 200ms ease; transform: rotate(' + (open ? 180 : 0) + 'deg)',
+        toggle: () => this.setState({ openAdmin: { ...openAdmin, [g.id]: !open } }),
+        items: g.items.map((it) => ({ label: it.label, count: it.count, hasCount: !!it.count }))
+      };
+    });
+    return {
+      accent, utc, slides, adminGroups,
+      current: this.slides[idx],
+      paused, playing: !paused,
+      pauseLabel: paused ? 'Diashow fortsetzen' : 'Diashow pausieren',
+      togglePause: () => this.setState({ paused: !paused })
+    };
+  }
+}
+</script>
+</body>
+</html>
