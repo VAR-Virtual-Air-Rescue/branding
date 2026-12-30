@@ -1,0 +1,150 @@
+/*
+  Hub-Redesign "Leitstelle statt Spielhalle" (Nov 2026, Spezifikation docs/design/hub-redesign/DESIGN.md).
+  Gilt nur im Hub (ops bindet diese Datei nicht ein) und steht NACH packages/shared-components/tokens.css:
+  gleichnamige Brand-v3-Variablen (--var-bg, --var-line, --var-text …) bekommen hier die neuen Werte.
+
+  Ruhiges Navy, ein einziger Signalakzent (Rescue Yellow), Grün/Rot nur für Status. Die Werte für Dunkel stammen
+  unverändert aus docs/design/hub-redesign/tokens.css, die für Hell sind abgeleitet (Kontrast mind. 4,5:1).
+
+  Wichtig: Jede Variable, die hier in :root steht, braucht auch einen Wert für Hell (unten), sonst übersteuert der
+  dunkle Wert die hellen Werte aus shared-components (gleiche Spezifität, diese Datei kommt später).
+*/
+:root,
+[data-theme="var"] {
+	/* Flächen (Navigation = Grundfläche; das blauere Theme "var-blue" steht unten) */
+	--var-bg: #0a111d;
+	--var-nav: #0a111d;
+	--var-panel: #0e1727;
+	--var-panel-hover: #111c2f;
+	--var-active: #142036;
+	--var-raised: #1a2740;
+
+	/* Linien */
+	--var-line: #1c2638;
+	--var-line-strong: #243149;
+	--var-line-admin: #2a3850;
+
+	/* Text */
+	--var-text-strong: #f1f4f9;
+	--var-text: #e8edf5;
+	--var-text-2: #c9d3e3;
+	--var-text-muted: #aeb9cb;
+	--var-text-subtle: #8a97ad;
+
+	/* Akzent: Fläche (Knöpfe, Zähler, Markierungen) und als Schrift (im Dunkeln derselbe Ton) */
+	--var-accent: #f2b705;
+	--var-on-accent: #0a111d;
+	--var-accent-text: #f2b705;
+
+	/* Status */
+	--var-ok: #3dd68c;
+	--var-ok-text: #4ee29a;
+	--var-ok-bg: #13281f;
+	--var-alarm: #e5484d;
+	--var-alarm-text: #ff8a8e;
+	--var-alarm-bg: #2a1416;
+
+	/* Abzeichen */
+	--var-gold: #c9a24a;
+	--var-gold-text: #e7c873;
+	--var-gold-bg: #2a2418;
+
+	/* Abdunklung im Hero-Banner (Bild hinter Schrift) und Schrift darauf: in beiden Themes gleich, weil das Bild
+	   immer dunkel überlagert wird */
+	--var-scrim: #0a111d;
+	--var-on-scrim: #ffffff;
+	--var-on-scrim-2: #c9d3e3;
+	--var-on-scrim-line: #3a4a66;
+}
+
+/*
+  "Blau" (Einstellungen > Darstellung, User.settingsTheme = "blue"): dunkles Theme mit hellerem Blau #101c3d für
+  Navigation und Karten, entstanden aus der Rückmeldung "zu dunkel". Nur die abweichenden Werte, alles andere kommt
+  aus :root oben (Dunkel). Hover, aktiv, erhöht und Linien im selben Blauton heller, damit sie sichtbar bleiben;
+  text-subtle etwas heller, sonst auf der erhöhten Fläche unter 4,5:1.
+*/
+[data-theme="var-blue"] {
+	--var-nav: #101c3d;
+	--var-panel: #101c3d;
+	--var-panel-hover: #14234a;
+	--var-active: #1a2c5c;
+	--var-raised: #1d3063;
+
+	--var-line: #1f2e55;
+	--var-line-strong: #2b3d6b;
+	--var-line-admin: #34477a;
+
+	--var-text-subtle: #9aa7bc;
+}
+
+[data-theme="var-light"] {
+	--var-bg: #f4f6fa;
+	--var-nav: #ffffff;
+	--var-panel: #ffffff;
+	--var-panel-hover: #f7f9fc;
+	--var-active: #e6ebf3;
+	--var-raised: #e9eef5;
+
+	--var-line: #d9dfe9;
+	--var-line-strong: #c5cedc;
+	--var-line-admin: #b8c3d4;
+
+	--var-text-strong: #050a14;
+	--var-text: #0a111d;
+	--var-text-2: #2b3648;
+	--var-text-muted: #3e4a5e;
+	--var-text-subtle: #566275;
+
+	--var-accent: #f2b705;
+	--var-on-accent: #0a111d;
+	/* Gelb als Schrift auf Weiß hätte nur 1,8:1, deshalb dunkles Gelb (5,4:1 auf Weiß) */
+	--var-accent-text: #8a6400;
+
+	--var-ok: #1f9d63;
+	--var-ok-text: #11703f;
+	--var-ok-bg: #e3f5ec;
+	--var-alarm: #d93036;
+	--var-alarm-text: #b4232a;
+	--var-alarm-bg: #fbe9ea;
+
+	--var-gold: #a8812a;
+	--var-gold-text: #7a5a12;
+	--var-gold-bg: #f6eedc;
+
+	--var-scrim: #0a111d;
+	--var-on-scrim: #ffffff;
+	--var-on-scrim-2: #c9d3e3;
+	--var-on-scrim-line: #3a4a66;
+}
+
+/*
+  Brand-v3-Namen, die Komponenten im Hub und in shared-components noch nutzen, zeigen auf die neuen Rollen.
+  Nur Verweise, damit sie in Hell und Dunkel automatisch stimmen.
+*/
+:root,
+[data-theme="var"],
+[data-theme="var-light"] {
+	--var-surface: var(--var-panel);
+	--var-surface-2: var(--var-raised);
+	--var-divider: var(--var-line);
+	--var-text-dim: var(--var-text-subtle);
+	--var-hover: var(--var-active);
+
+	--var-galliano: var(--var-accent);
+	--var-akz: var(--var-accent-text);
+	--var-akz-soft: color-mix(in oklab, var(--var-accent) 14%, transparent);
+	--var-kante: var(--var-accent);
+
+	--var-status-krit: var(--var-alarm);
+	--var-status-bereit: var(--var-ok);
+
+	/* Rundungen: Badges 6, Knöpfe/Menüpunkte 8, Karten 12, Hero 14 */
+	--var-radius-sm: 6px;
+	--var-radius-md: 8px;
+	--var-radius-lg: 12px;
+	--var-radius-xl: 14px;
+	--var-radius: var(--var-radius-md);
+
+	--var-ziffern: "tnum" 1;
+	--var-font: var(--font-inter), system-ui, sans-serif;
+}

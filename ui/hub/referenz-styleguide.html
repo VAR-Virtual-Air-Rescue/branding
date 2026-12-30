@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>VAR Hub – Styleguide</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C9D3E3}a:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="width: 960px; height: 1040px; box-sizing: border-box; padding: 56px; background: #0A111D; color: #E8EDF5; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 40px">
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #8A97AD">VAR HUB · STYLEGUIDE</span>
+    <h1 style="margin: 0; font-size: 34px; font-weight: 600; letter-spacing: -0.01em">Leitstelle statt Spielhalle</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #AEB9CB; max-width: 640px">Ruhiges Navy wie ein Cockpit bei Nacht, ein einziger Signalakzent in Rettungsgelb, Zahlen in Monospace wie auf einem Flight-Display.</p>
+  </div>
+
+  <section style="display: flex; flex-direction: column; gap: 14px">
+    <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8A97AD">Farben</span>
+    <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px">
+      <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; border-radius: 8px; background: #0A111D; border: 1px solid #243149"></div><span style="font-size: 12px; font-weight: 600">Night</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8A97AD">#0A111D · Grund</span></div>
+      <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; border-radius: 8px; background: #0E1727; border: 1px solid #243149"></div><span style="font-size: 12px; font-weight: 600">Panel</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8A97AD">#0E1727 · Karten</span></div>
+      <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; border-radius: 8px; background: #1C2638"></div><span style="font-size: 12px; font-weight: 600">Line</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8A97AD">#1C2638 · Linien</span></div>
+      <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; border-radius: 8px; background: #F2B705"></div><span style="font-size: 12px; font-weight: 600">Rescue Yellow</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8A97AD">#F2B705 · Akzent</span></div>
+      <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; border-radius: 8px; background: #3DD68C"></div><span style="font-size: 12px; font-weight: 600">Status OK</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8A97AD">#3DD68C · nur Status</span></div>
+      <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; border-radius: 8px; background: #E5484D"></div><span style="font-size: 12px; font-weight: 600">Alarm</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8A97AD">#E5484D · nur Alarm</span></div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 14px">
+    <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8A97AD">Typografie</span>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 12px; background: #0E1727; border: 1px solid #1C2638">
+        <span style="font-size: 30px; font-weight: 600">Inter</span>
+        <span style="font-size: 14px; line-height: 1.6; color: #AEB9CB">Oberfläche, Navigation, Fließtext. 600 für Titel, 500 für Navigation, 400 für Text.</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 12px; background: #0E1727; border: 1px solid #1C2638">
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 30px; font-weight: 500">32:58 · GAFMED</span>
+        <span style="font-size: 14px; line-height: 1.6; color: #AEB9CB">JetBrains Mono für Zahlen, Rufnamen, Kennungen, UTC-Zeit und Versionsnummern.</span>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 14px">
+    <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8A97AD">Bausteine</span>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 22px; border-radius: 12px; background: #0E1727; border: 1px solid #1C2638">
+      <a href="#" style="display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 8px; background: #F2B705; color: #0A111D; font-size: 14px; font-weight: 600; text-decoration: none">Primär</a>
+      <a href="#" style="display: inline-flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #243149; color: #E8EDF5; font-size: 14px; font-weight: 500; text-decoration: none">Sekundär</a>
+      <span style="padding: 3px 8px; border-radius: 6px; background: #13281F; color: #4EE29A; font-size: 12px; font-weight: 600">Top 9 %</span>
+      <span style="min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 6px; background: #F2B705; color: #0A111D; font-size: 11px; font-weight: 700; display: inline-grid; place-items: center; font-family: 'JetBrains Mono', monospace">1</span>
+      <span style="display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid #1C2638; font-family: 'JetBrains Mono', monospace; font-size: 13px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #3DD68C"></span>14:32:05 <span style="color: #8A97AD">UTC</span></span>
+      <span style="padding: 4px 10px; border-radius: 6px; border: 1px solid #5A2A2E; background: #2A1416; color: #FF8A8E; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.06em">ALARM</span>
+    </div>
+  </section>
+
+  <section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+    <div style="display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 12px; border: 1px solid #1E4030; background: #0D1A16">
+      <span style="font-size: 13px; font-weight: 600; color: #4EE29A">So</span>
+      <span style="font-size: 13px; line-height: 1.7; color: #C9D3E3">Ein Akzent, sparsam eingesetzt · Gelb nur für Aktionen und Aufmerksamkeit · Zahlen tabellarisch in Mono · Flächen statt Glow · Navigation nach Bereichen gruppiert · Docs immer erreichbar</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 12px; border: 1px solid #4A2326; background: #1A0F11">
+      <span style="font-size: 13px; font-weight: 600; color: #FF8A8E">Nicht so</span>
+      <span style="font-size: 13px; line-height: 1.7; color: #C9D3E3">Lila, Pink und Cyan nebeneinander · Neon-Zahlen und verspielte Display-Fonts · bunte Punkte als Deko · Foto hinter dem gesamten Interface · Herz-Icons für Kennzahlen</span>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":960,"height":1040}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
